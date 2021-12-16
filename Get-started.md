@@ -25,12 +25,10 @@ python xnu-qemu-arm64-tools-master/bootstrap_scripts/asn1kerneldecode.py kernelc
 if test -f "kernelcache.release.n66.asn1decoded"; then
 echo "Kernel Decoded"
 fi
-
 python3 xnu-qemu-arm64-tools-master/bootstrap_scripts/decompress_lzss.py kernelcache.release.n66.asn1decoded kernelcache.release.n66.out
 if test -f "kernelcache.release.n66.out"; then
 echo "Kernel decompressed"
 fi
-
 python xnu-qemu-arm64-tools-master/bootstrap_scripts/asn1dtredecode.py Firmware/all_flash/DeviceTree.n66ap.im4p Firmware/all_flash/DeviceTree.n66ap.im4p.out
 if test -f "Firmware/all_flash/DeviceTree.n66ap.im4p.out"; then
 echo "Device Tree extracted"
