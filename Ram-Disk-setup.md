@@ -26,6 +26,7 @@ To be able to do anything on the device once it's emulated we need to get the sy
 This command deletes all the services that the LaunchDaemon would start. This folder has all the services that are booted when IOS is booted.<br/>
 You will have to download the [bash.plist](https://github.com/nileshkhetrapal/Ios12.1-emulation/blob/main/bash.plist) file. This will let the launchDaemon know that bash is something that needs to be launched on start. For the launch Daemon, iOS accepts both xml and binary plist files.<br/>
 <br/>
+# Trust cache
 All binaries run in iOS need to be signed by apple. iOS does this by maintaining a static trustcache. What we will do is create another static trust cache and have iOS read that instead. <br/>
 `touch ./tchashes`<br/>
 `tchaches` will be the name of our trustcache.
