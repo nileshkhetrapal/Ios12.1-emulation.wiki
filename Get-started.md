@@ -1,36 +1,15 @@
-`!/bin/bash
-echo "Welcome to the IOS emulator. If something breaks along the process this tool will help you troubleshoot it. It was written in Ubuntu but you can expect it to work on any other debian installation as long as you have the requirements installed."
-read -p "Do you want to start the program? (Y/N)" start
-if [ $start = "N" ]
-then
-end
-fi
-if [ $start = "Y" ]
-then
-function basic_downloads() {
-curl -xget "http://updates-http.cdn-apple.com/2018FallFCS/fullrestores/091-91479/964118EC-D4BE-11E8-BC75-A45C715A3354/iPhone_5.5_12.1_16B92_Restore.ipsw"
-if test -f "iPhone_5.5_12.1_16B92_Restore.ipsw"; then
-echo "Ipsw downloaded"
-fi
-unzip iPhone_5.5_12.1_16B92_Restore.ipsw
-if test -f "BuildManifest.plist"; then
-echo "IPSW Unzipped"
-fi
-git clone https://www.github.com/alephsecurity/xnu-qemu-arm64-tools.git
-if test -f "xnu-qemu-arm64-tools-master"; then
-echo "XNU QEMU ARM64 Tools downloaded"
-fi
-pip install pyasn1
-python xnu-qemu-arm64-tools-master/bootstrap_scripts/asn1kerneldecode.py kernelcache.release.n66 kernelcache.release.n66.asn1decoded
-if test -f "kernelcache.release.n66.asn1decoded"; then
-echo "Kernel Decoded"
-fi
-python3 xnu-qemu-arm64-tools-master/bootstrap_scripts/decompress_lzss.py kernelcache.release.n66.asn1decoded kernelcache.release.n66.out
-if test -f "kernelcache.release.n66.out"; then
-echo "Kernel decompressed"
-fi
-python xnu-qemu-arm64-tools-master/bootstrap_scripts/asn1dtredecode.py Firmware/all_flash/DeviceTree.n66ap.im4p Firmware/all_flash/DeviceTree.n66ap.im4p.out
-if test -f "Firmware/all_flash/DeviceTree.n66ap.im4p.out"; then
-echo "Device Tree extracted"
-fi
-`
+Use [this](https://github.com/nileshkhetrapal/Ios12.1-emulation/blob/main/setup.sh) file to perform several steps earlier. <br/>
+The first file you download is an IPSW file. That is an itunes full system backup of an Iphone 5. The script will check if the file has been downloaded or not. The second task of the script is to unzip the file. The script will check if `BuildManifest.plist` exists or not, if it does then that means the unzipping did not occur properly. While it is not a full troubleshoot, it will help if the command outright fails to run. 
+## XNU-QEMU-ARM64
+This is the backbones of this project. This project is a fork of the official QEMU repository. QEMU is a generic and open source machine & userspace emulator and virtualizer.
+
+QEMU is capable of emulating a complete machine in software without any need for hardware virtualization support. By using dynamic translation, it achieves very good performance. QEMU can also integrate with the Xen and KVM hypervisors to provide emulated hardware while allowing the hypervisor to manage the CPU. With hypervisor support, QEMU can achieve near native performance for CPUs. When QEMU emulates CPUs directly it is capable of running operating systems made for one machine (e.g. an ARMv7 board) on a different machine (e.g. an x86_64 PC board).<br/>
+QEMU is the go to choice for emulation on machines. Everything from older game consoles to newer mobile phones use QEMU to be emulated. Hence I chose QEMU to emulate the device. <br/>
+The script will use git clone to download this repository. Make sure that you have git installed and running on your computer.
+<br/>
+`asn1kerneldecode.py` script decodes the kernel. The kernel image is encoded using ANS1. <br/>
+<br/>
+`decompress_lzss.py` script decompresses the decoded kernel image. The compression format here is LZSS hence the need for this particular script.
+<br/>
+<br/>
+`asn1dtredecode.py` script will give us the device tree. Without the device tree to work on, we won't be able to complete our task.
